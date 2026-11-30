@@ -1,0 +1,107 @@
+---
+title: "Make a montage or recap from Claude or ChatGPT"
+description: "Ask your AI app to build a vertical video from several moments of one video, in any order, with on-screen text, music and a progress bar."
+---
+
+Your AI app can now build a vertical video from **several moments of one video**, in any order, and add **text on screen**. Use it for a recap, a ranking, a "was it worth it?" verdict or a trip in 60 seconds.
+
+You ask in plain words. Your AI app reads the transcript, picks the moments and renders the video with quso.ai. To connect quso.ai first, see [Use quso.ai in Claude and ChatGPT](/help/connect-ai-apps).
+
+![A 70-second Kennedy Space Center montage made in Claude: a boxed title, then moments from different parts of the video, each framed on its own](/images/ai-apps-montage-kennedy.gif)
+
+<Note>
+  Rendering needs a paid quso.ai plan. Renders don't use credits. On **Free**, your AI app can't render a montage.
+</Note>
+
+---
+
+## Ask for it
+
+Name the video and say what you want. For example:
+
+- "Make a 60-second recap of my Kennedy Space Center video, with a title at the start."
+- "From my food tour video, rank the 5 dishes. Show each dish's name and price on screen, and end with the best one."
+- "Cut a montage of the funniest moments of my podcast, then play the first moment again at the end so it loops."
+- "Make the same recap with calm music and a progress bar, and post it to TikTok tomorrow at 6 pm."
+
+Your AI app shows you the moments and texts it picked. Ask it to change any of them, then render again.
+
+![Three frames of the same montage: the opening with its title, a moment from the middle of the video and a moment from near the end](/images/ai-apps-montage-frames.jpg)
+
+---
+
+## What you can change
+
+| You can ask for | What happens |
+| --- | --- |
+| **Moments** | Up to 15 moments from anywhere in the video, played in the order you give. A moment can repeat, for example the opening again at the end. |
+| **Text on screen** | Up to 8 texts, such as a hook, a name with its price or score, or a call to action. See [Text styles](#text-styles). |
+| **Cuts** | Remove words, sentences or a tangent inside a clip. Captions follow the cuts. |
+| **Remove silences** | Cut long pauses between words. A little of each pause stays so speech isn't clipped. |
+| **Music** | Background music from quso.ai's AI music library, by mood, at quiet, normal or loud. |
+| **Progress bar** | A red bar along the bottom that fills as the video plays. |
+| **Zoom** | Zoom in on the whole video, up to twice as close. |
+| **Speed** | Play the video 1.25, 1.5, 1.75 or 2 times faster. |
+| **Captions and title** | The same caption and title options as a single clip. |
+
+### Text styles
+
+| Style | Looks like | Good for |
+| --- | --- | --- |
+| `title` | A big two-line headline, last line in the accent colour | The hook in the first seconds |
+| `boxed` | Black text on a white box | A title or a short note |
+| `label` | Small white capitals | A dish, place or item name |
+| `number` | Very large, in the accent colour | A price, score or rank, like "7/10" or "No. 1" |
+| `plain` | White, caption-sized | Anything else |
+
+Texts can sit at the top, upper, middle, lower or bottom of the video. quso.ai keeps them clear of the captions. The accent colour is your caption highlight colour unless you ask for another one.
+
+<Tip>
+  Fewer texts work better. A hook at the start, the names of two or three key moments and a call to action at the end is usually enough.
+</Tip>
+
+---
+
+## How the moments are cut
+
+- **Edges.** If a moment starts or ends in the middle of a word, quso.ai moves the edge to the end of that word, so no word is cut in half. If the edge falls in a pause or on a shot with no speech, it stays where it is, so a moment can end on a view.
+- **Filler words.** For a montage, filler words stay in unless you ask to remove them, so each moment plays as long as you asked.
+- **Framing.** Each moment is framed on its own. With [CutMagic](/help/new-cut-magic), each scene gets its own crop. Without it, quso.ai follows the face or keeps the centre.
+- **Captions** follow each moment.
+
+---
+
+## Clips stitched from several parts
+
+Some of the clips quso.ai makes are stitched from several parts of your video. Your AI app can now render and post these clips too, part by part, just as they appear in quso.ai.
+
+---
+
+## Limits
+
+- Each moment lasts at least 1 second. The whole video lasts 3 seconds to 3 minutes.
+- Each text is up to 80 characters, and texts are on screen for at most 60% of the video.
+- Renders are vertical 9:16 only (1080 x 1920). For other formats or layouts, open the clip in the quso.ai editor: your AI app gives you the link.
+- The [limits on each connection](/help/ai-apps-tools-and-limits#limits-on-each-connection) apply: 30 renders every hour, and 5 renders of the same clip every hour.
+
+---
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="My AI app says it can't make a montage">
+    After we update quso.ai, your AI app may still use the old list of tools. Refresh the connector's tools, then start a new chat:
+    - **ChatGPT:** go to **Settings → Plugins**, open quso, and select **Refresh tools**.
+    - **Claude:** go to **Customize → Connectors**, open quso, open its **⋯** menu and select **Refresh tools list**.
+  </Accordion>
+  <Accordion title="A moment is cut too early or too late">
+    Ask your AI app to move that moment's start or end by a few seconds and render again. It can show you the transcript around the moment first.
+  </Accordion>
+  <Accordion title="A caption has a wrong word">
+    Captions come from the video's transcript. Ask your AI app to cut that word out, or to turn the captions off for that render.
+  </Accordion>
+</AccordionGroup>
+
+### Need Help?
+
+If you run into any issues or have questions, our support team at [help@quso.ai](mailto:help@quso.ai) is just a message away.
