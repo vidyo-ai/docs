@@ -13,6 +13,7 @@ The quso.ai connector lets your AI app work with your quso.ai account. You can a
 - import a video from a link, or upload a file, and make clips from it;
 - find clips about a topic and show them in a panel inside the chat;
 - render a clip as a vertical video and give you the download link;
+- build a montage or recap from several moments of a video, with text on screen;
 - post or schedule a clip, a finished render, your own video or images, or a text post to your connected social accounts;
 - list, cancel or move your scheduled posts.
 
@@ -67,7 +68,7 @@ Your AI app chooses which tool to use. You don't need to name the tools. This li
 
 | Tool | What it does |
 | --- | --- |
-| `render_clip` | Makes a vertical 9:16 video (1080 x 1920) of one clip, with animated captions and, if you want, a title over the first 5 seconds. You can change the caption style, remove filler words or trim the clip. Doesn't use credits. Not on **Free**: there, `publish_clip` posts the clip to TikTok instead. |
+| `render_clip` | Makes a vertical 9:16 video (1080 x 1920) of one clip, with animated captions and, if you want, a title over the first 5 seconds. You can change the caption style, remove filler words, trim the clip, cut words or silences, and add music, a progress bar, zoom or speed. It can also build a montage from several moments of the video, with text on screen: see [Make a montage or recap](/help/ai-apps-montage). Clips stitched from several parts render part by part. Doesn't use credits. Not on **Free**: there, `publish_clip` posts the clip to TikTok instead. |
 | `get_render` | Shows whether a render is done, and gives its download link. Anyone who has the link can open the video. |
 | `list_renders` | Lists a project's renders, including videos you exported in the quso.ai editor. |
 
