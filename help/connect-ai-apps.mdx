@@ -13,7 +13,7 @@ Connect quso.ai to **Claude** or **ChatGPT** and work on your videos from the ch
 
 ## Your connection address
 
-You add quso.ai to your AI app with this address:
+You add quso.ai to Claude with this address. ChatGPT doesn't need it:
 
 ```text
 https://mcp.quso.ai/mcp
@@ -63,32 +63,22 @@ A quso.ai page opens. Sign in, check the workspace shown next to **Connecting wo
 ## Connect ChatGPT
 
 <Note>
-  OpenAI offers custom servers with full access on ChatGPT **Business**, **Enterprise** and **Edu**, on the web. In a Business workspace, only an admin or owner can add one. ChatGPT **Pro** can connect with read and fetch permissions only, so it can't import or post. Other ChatGPT plans aren't supported. See [OpenAI's article](https://help.openai.com/en/articles/12584461) for the current rules.
+  quso.ai is listed in ChatGPT's plugin directory, so you don't need to paste an address. OpenAI decides where a plugin is available: it can depend on your ChatGPT plan, region and workspace. On ChatGPT **Enterprise** and **Edu**, an admin may need to turn the plugin on first. See [OpenAI's article](https://help.openai.com/articles/20001256) for the current rules.
 </Note>
 
-### Step 1: Open Plugins
+### Step 1: Install the plugin
 
-Go to [chatgpt.com/plugins](https://chatgpt.com/plugins), click **Add** at the top right, then **Add custom MCP server**.
+Open the [quso.ai plugin page in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6affffcd75f48191a6f95279ac072cb5) and click **Install plugin**.
 
-![The Add menu on ChatGPT's Plugins page, showing Add custom MCP server](/images/ai-apps-chatgpt-add-menu.jpg)
+![The quso.ai plugin page in ChatGPT with the Install plugin button](/images/ai-apps-chatgpt-install-plugin.jpg)
 
-### Step 2: Enter the address
+### Step 2: Sign in and allow
 
-Name it `quso`, paste the address above under **Connection**, and choose OAuth for authentication.
+A quso.ai page opens. Sign in, or create a free account, check the workspace shown next to **Connecting workspace**, and click **Allow**.
 
-![ChatGPT's Add custom MCP server form with the name quso, the address https://mcp.quso.ai/mcp and OAuth](/images/ai-apps-chatgpt-custom-server.jpg)
+### Step 3: Use it in a chat
 
-Review the warning, select **I understand and want to continue**, then **Create as a plugin**. Review the tools it finds and install the plugin.
-
-### Step 3: Sign in and allow
-
-A quso.ai page opens. Sign in, check the workspace shown next to **Connecting workspace**, and click **Allow**.
-
-### Step 4: Use it in a chat
-
-In a new chat, type `@quso` and pick quso from the list, then ask for what you want. ChatGPT uses quso.ai only in the message where you pick it, so `@quso` again when a follow-up needs new data or another action.
-
-To give other members access, an admin or owner publishes the app for the workspace. Members then find it in **Settings → Plugins**.
+In a new chat, type `@quso` and pick **quso.ai** from the list, then ask for what you want. ChatGPT uses quso.ai only in the message where you pick it, so `@quso` again when a follow-up needs new data or another action.
 
 ---
 
