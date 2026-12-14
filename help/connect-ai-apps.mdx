@@ -11,39 +11,25 @@ Connect quso.ai to **Claude** or **ChatGPT** and work on your videos from the ch
 
 ---
 
-## Your connection address
-
-You add quso.ai to Claude with this address. ChatGPT doesn't need it:
-
-```text
-https://mcp.quso.ai/mcp
-```
-
----
-
 ## Connect Claude
 
-### Step 1: Open Connectors
+<Note>
+  quso.ai is listed in Claude's connector directory, so you don't need to paste an address. It works on Claude's Free plan too. On a **Team** or **Enterprise** plan, an owner adds it first.
+</Note>
 
-In Claude on the web, go to **Customize → Connectors**.
+### Step 1: Connect quso.ai
 
-![Claude's Customize page with the Connectors tab open](/images/ai-apps-claude-connectors.jpg)
+Open the [quso.ai page in Claude's directory](https://claude.ai/directory/connectors/quso) and click **Connect to Claude**. On some screens the button says **Add**.
 
-### Step 2: Add a custom connector
+### Step 2: Sign in and allow
 
-Click **Add**, then **Add custom connector**.
-
-![The Add menu in Claude Connectors, showing Add custom connector](/images/ai-apps-claude-add-menu.jpg)
-
-Name it `quso`, paste the address above and click **Continue**.
-
-![Claude's Add custom connector dialog with the name quso and the address https://mcp.quso.ai/mcp](/images/ai-apps-claude-custom-connector.jpg)
-
-### Step 3: Sign in and allow
-
-A quso.ai page opens. Sign in, check the workspace shown next to **Connecting workspace**, and click **Allow**.
+A quso.ai page opens. Sign in, or create a free account, check the workspace shown next to **Connecting workspace**, and click **Allow**.
 
 ![The quso.ai page asking you to allow Claude to access your account](/images/ai-apps-quso-allow.jpg)
+
+### Step 3: Use it in a chat
+
+Open a new chat, paste a video link and ask for your best clips.
 
 <Tip>
   Once you've connected on the web, quso.ai also works in the Claude app on iPhone.
@@ -51,10 +37,20 @@ A quso.ai page opens. Sign in, check the workspace shown next to **Connecting wo
 
 <AccordionGroup>
   <Accordion title="Using Claude on a Team or Enterprise plan">
-    An owner adds the connector once, in **Organization settings → Connectors**: click **Add**, choose **Custom**, then **Web**. Each member then connects with their own quso.ai account.
+    An owner opens the same page and adds quso.ai for the organization. Each member then connects with their own quso.ai account. If you aren't an owner, you may see **Request** instead: it asks your owner to add quso.ai.
   </Accordion>
-  <Accordion title="Using Claude's Free plan">
+  <Accordion title="If the quso.ai page doesn't open: add it by hand">
+    1. In Claude on the web, go to **Customize → Connectors**.
+    2. Click **Add**, then **Add custom connector**.
+    3. Name it `quso`, paste this address and click **Continue**: `https://mcp.quso.ai/mcp`
+    4. Sign in to quso.ai and click **Allow**.
+
     Claude's Free plan allows one custom connector. If you've already added one, remove it first.
+
+    ![Claude's Add custom connector dialog with the name quso and the address https://mcp.quso.ai/mcp](/images/ai-apps-claude-custom-connector.jpg)
+  </Accordion>
+  <Accordion title="If you added quso.ai by hand before">
+    Your connection still works, so you don't need to do anything.
   </Accordion>
 </AccordionGroup>
 
