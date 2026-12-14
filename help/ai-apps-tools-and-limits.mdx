@@ -14,6 +14,8 @@ The quso.ai connector lets your AI app work with your quso.ai account. You can a
 - find clips about a topic and show them in a panel inside the chat;
 - render a clip as a vertical video and give you the download link;
 - build a montage or recap from several moments of a video, with text on screen;
+- correct a name or word that the captions got wrong, in the whole video at once;
+- import several videos or render several clips in one request;
 - post or schedule a clip, a finished render, your own video or images, or a text post to your connected social accounts;
 - list, cancel or move your scheduled posts.
 
@@ -44,7 +46,7 @@ Your AI app chooses which tool to use. You don't need to name the tools. This li
 
 | Tool | What it does |
 | --- | --- |
-| `whoami` | Shows which quso.ai account, workspace and plan the connection uses. |
+| `whoami` | Shows which quso.ai account, workspace and plan the connection uses, with an overview: credits left, your newest projects, your default template, your social sets and your scheduled posts. |
 | `get_usage` | Shows how many credits your plan has left, and the longest video you can import now. |
 
 ### Projects and clips
@@ -53,14 +55,17 @@ Your AI app chooses which tool to use. You don't need to name the tools. This li
 | --- | --- |
 | `list_projects` | Lists the videos in your workspace, newest first, with the stage of each (for example, transcribing or clips ready). |
 | `get_project` | Shows one project and, when it's ready, its clips: title, score, summary, hook line and transcript excerpt. It can wait for processing to finish. |
+| `get_projects` | Does the same as `get_project` for up to 10 projects at once. |
 | `search_clips` | Finds clips about a topic in your 50 newest projects, by matching words. |
 | `get_transcript` | Gives the words of a transcript with their times, for one clip or for the whole video. |
+| `fix_words` | Corrects words that the captions got wrong, such as a name or a brand, in the whole project. Videos you render after that have the new words. Videos you already rendered, and posts already scheduled with them, keep the old ones. Doesn't use credits. |
 
 ### Bringing in a video
 
 | Tool | What it does |
 | --- | --- |
 | `import_media` | Imports a video from a public link and starts making clips. Uses credits. Links from YouTube, Google Drive, Zoom, Vimeo, X, Facebook, Twitch, Rumble, Loom, LinkedIn and Dropbox work. Private, removed and live videos are refused. |
+| `import_media_batch` | Imports up to 4 links at once, with the same rules as `import_media`. Uses credits for each video. If one link is refused, the others still import. |
 | `create_upload`, `complete_upload` | Upload a video or audio file from your computer, up to 2 GB. For AI apps that can run commands, such as Claude Code or Cursor. Uses credits. |
 | `pick_file` | Opens a panel in the chat where you choose a file from your phone or computer. Uses credits only when you start the upload. |
 
@@ -69,7 +74,9 @@ Your AI app chooses which tool to use. You don't need to name the tools. This li
 | Tool | What it does |
 | --- | --- |
 | `render_clip` | Makes a vertical 9:16 video (1080 x 1920) of one clip, with animated captions and, if you want, a title over the first 5 seconds. You can change the caption style, remove filler words, trim the clip, cut words or silences, and add music, a progress bar, zoom or speed. It can also build a montage from several moments of the video, with text on screen: see [Make a montage or recap](/help/ai-apps-montage). Clips stitched from several parts render part by part. Doesn't use credits. Not on **Free**: there, `publish_clip` posts the clip to TikTok instead. |
+| `render_clips` | Renders up to 4 clips at once, all with the same look. Doesn't use credits. Not on **Free**. |
 | `get_render` | Shows whether a render is done, and gives its download link. Anyone who has the link can open the video. |
+| `get_renders` | Does the same as `get_render` for up to 10 renders at once. |
 | `list_renders` | Lists a project's renders, including videos you exported in the quso.ai editor. |
 
 ### Social accounts
@@ -120,14 +127,16 @@ These limits protect quso.ai from runaway requests. Each connection has its own 
 
 | What you're doing | Tools | Limit |
 | --- | --- | --- |
-| Looking things up | `get_usage`, `list_projects`, `get_project`, `search_clips`, `get_transcript`, `get_render`, `list_renders`, `list_social_accounts`, `list_posts`, `get_post`, `show_clips`, `clip_preview`, `pick_file` | 600 calls every 10 minutes |
-| Importing and uploading | `import_media`, `create_upload`, `complete_upload` | 20 calls every hour |
-| Rendering, and posting a clip | `render_clip`, `publish_clip` | 30 calls every hour |
-| Rendering the same clip again | `render_clip`, `publish_clip` for one clip | 5 renders of that clip every hour |
+| Looking things up, and correcting caption words | `whoami`, `get_usage`, `list_projects`, `get_project`, `search_clips`, `get_transcript`, `get_render`, `list_renders`, `list_social_accounts`, `list_posts`, `get_post`, `show_clips`, `clip_preview`, `pick_file`, `get_projects`, `get_renders`, `fix_words` | 600 calls every 10 minutes |
+| Importing and uploading | `import_media`, `import_media_batch`, `create_upload`, `complete_upload` | 20 calls every hour |
+| Rendering, and posting a clip | `render_clip`, `render_clips`, `publish_clip` | 30 calls every hour |
+| Rendering the same clip again | `render_clip`, `render_clips`, `publish_clip` for one clip | 5 renders of that clip every hour |
 | Posting and changing posts | `publish_render`, `publish_text`, `create_media_upload`, `publish_media`, `cancel_post`, `reschedule_post` | 30 calls every hour |
 | Getting a link to connect a social account | `connect_social_accounts` | 30 links every hour |
 
-`whoami` has no limit. To see every limit and how much of it is left, ask for your usage: `get_usage` lists each limit, how many calls are left, and when it resets.
+When a tool handles several links, projects, clips or renders at once, each one counts as a call. `fix_words` counts once, however many words it corrects. Past the limit for looking things up, `whoami` still shows your account and plan, without the overview.
+
+To see every limit and how much of it is left, ask for your usage: `get_usage` lists each limit, how many calls are left, and when it resets.
 
 When you reach a limit, the tool answers with "too many ... on this connection", the limit, the number of seconds to wait and the time it lifts. Wait until then, and ask again. Nothing was imported, rendered or posted by the refused call.
 
