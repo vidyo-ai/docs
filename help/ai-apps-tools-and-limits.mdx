@@ -17,7 +17,8 @@ The quso.ai connector lets your AI app work with your quso.ai account. You can a
 - correct a name or word that the captions got wrong, in the whole video at once;
 - import several videos or render several clips in one request;
 - post or schedule a clip, a finished render, your own video or images, or a text post to your connected social accounts;
-- list, cancel or move your scheduled posts.
+- list, cancel or move your scheduled posts;
+- tell you how your posts and social accounts are doing, including posts you made outside quso.ai.
 
 The connector works in one quso.ai workspace: the one shown on the quso.ai page when you connected.
 
@@ -31,6 +32,7 @@ The connector works in one quso.ai workspace: the one shown on the quso.ai page 
   - Plans without scheduling (such as **Lite** and **Plus**) post to TikTok only, straight away.
   - **Free** posts to TikTok only, straight away, with the quso.ai watermark and a short quso.ai line in the caption.
   - **Pay as you go** imports with credits from the packs you buy, so buy a pack before your first import.
+  - Asking how your posts and accounts are doing needs a plan with [social media analytics](/help/social-media-analytics), such as **Essential** and **Growth**.
   - Posting your own video or images, and text posts, work on the plans that can [publish external content](/help/publish-external-content) on quso.ai.
   - Downloading a rendered video needs a paid plan. If your plan ends, the connection stays until you revoke it, and the free plan's limits apply to it.
 
@@ -110,6 +112,17 @@ If you ask for the same post twice within a day, quso.ai returns the first post 
 | `cancel_post` | Stops a post that hasn't gone out yet. This can't be undone. |
 | `reschedule_post` | Moves a scheduled post to a new time. The video and caption stay the same. |
 
+### Analytics
+
+These tools only read. They need a plan with [social media analytics](/help/social-media-analytics), and don't use credits.
+
+| Tool | What it does |
+| --- | --- |
+| `get_post_analytics` | Shows how your published posts did: views, likes, comments, shares, saves, reach and engagement rate, where the network gives them. It covers up to 20 of your newest posts at once, and you can narrow them by network or by number of days. |
+| `get_account_analytics` | Shows how each connected account is doing: followers, impressions, engagement rate and the Social Score. |
+
+**Posts made outside quso.ai.** On TikTok, YouTube, Instagram, Facebook, LinkedIn and Pinterest, the answer includes posts you published in the network's own app or with another tool, as long as the account is connected to quso.ai. On other networks, it covers only posts made with quso.ai.
+
 ### The clip panel
 
 | Tool | What it does |
@@ -127,7 +140,7 @@ These limits protect quso.ai from runaway requests. Each connection has its own 
 
 | What you're doing | Tools | Limit |
 | --- | --- | --- |
-| Looking things up, and correcting caption words | `whoami`, `get_usage`, `list_projects`, `get_project`, `search_clips`, `get_transcript`, `get_render`, `list_renders`, `list_social_accounts`, `list_posts`, `get_post`, `show_clips`, `clip_preview`, `pick_file`, `get_projects`, `get_renders`, `fix_words` | 600 calls every 10 minutes |
+| Looking things up, and correcting caption words | `whoami`, `get_usage`, `list_projects`, `get_project`, `search_clips`, `get_transcript`, `get_render`, `list_renders`, `list_social_accounts`, `list_posts`, `get_post`, `show_clips`, `clip_preview`, `pick_file`, `get_projects`, `get_renders`, `fix_words`, `get_post_analytics`, `get_account_analytics` | 600 calls every 10 minutes |
 | Importing and uploading | `import_media`, `import_media_batch`, `create_upload`, `complete_upload` | 20 calls every hour |
 | Rendering, and posting a clip | `render_clip`, `render_clips`, `publish_clip` | 30 calls every hour |
 | Rendering the same clip again | `render_clip`, `render_clips`, `publish_clip` for one clip | 5 renders of that clip every hour |
@@ -191,6 +204,15 @@ When you reach a limit, the tool answers with "too many ... on this connection",
   <Accordion title="It says the clip was already posted (already_posted)">
     The clip already went out, or is scheduled, on that network. Nothing new was posted. If you want to post it again, say so, and your AI app can post it again.
   </Accordion>
+  <Accordion title="A post has no numbers">
+    The answer says why for each post. The most common reasons:
+
+    - **The post is new.** TikTok and YouTube can take 24 to 48 hours to give numbers.
+    - **The post could not be found.** It may have been removed on the network, or the account was reconnected to quso.ai after the post went out.
+    - **The account needs to be reconnected.** Reconnect it in quso.ai. See [Link my social media accounts](/help/add-social-media-accounts).
+
+    LinkedIn gives reactions and comments, not views.
+  </Accordion>
   <Accordion title="A social account is missing">
     Ask your AI app for a link to connect it, or connect it in quso.ai. See [Link my social media accounts](/help/add-social-media-accounts).
   </Accordion>
@@ -201,7 +223,7 @@ When you reach a limit, the tool answers with "too many ... on this connection",
 ## Your data
 
 - Your AI app sends quso.ai only what it puts in a request: links, files, which clip to use, captions, titles, networks and times. quso.ai doesn't ask the AI app for your chat history.
-- quso.ai sends your AI app what it needs to answer: your account email and workspace name, project and clip details, transcript text, render download links, your social account names and your post status. The AI app's own privacy policy covers that data once it has it.
+- quso.ai sends your AI app what it needs to answer: your account email and workspace name, project and clip details, transcript text, render download links, your social account names, your post status, and the captions, links and numbers of your published posts, including posts made outside quso.ai on your connected accounts. The AI app's own privacy policy covers that data once it has it.
 - For each request we record the tool name, the result and IDs (your user, workspace and connection), not your captions or links. See our [Privacy Policy](https://quso.ai/privacy-policy).
 
 ---
