@@ -12,7 +12,7 @@ The quso.ai connector lets your AI app work with your quso.ai account. You can a
 
 - import a video from a link, or upload a file, and make clips from it;
 - find clips about a topic and show them in a panel inside the chat;
-- render a clip as a vertical video and give you the download link;
+- render a clip as a vertical, square or landscape video and give you the download link;
 - build a montage or recap from several moments of a video, with text on screen;
 - correct a name or word that the captions got wrong, in the whole video at once;
 - import several videos or render several clips in one request;
@@ -75,7 +75,7 @@ Your AI app chooses which tool to use. You don't need to name the tools. This li
 
 | Tool | What it does |
 | --- | --- |
-| `render_clip` | Makes a vertical 9:16 video (1080 x 1920) of one clip, with animated captions and, if you want, a title over the first 5 seconds. You can change the caption style, remove filler words, trim the clip, cut words or silences, and add music, a progress bar, zoom or speed. It can also build a montage from several moments of the video, with text on screen: see [Make a montage or recap](/help/ai-apps-montage). Clips stitched from several parts render part by part. Doesn't use credits. Not on **Free**: there, `publish_clip` posts the clip to TikTok instead. |
+| `render_clip` | Makes a video of one clip, vertical 9:16 (1080 x 1920) unless you ask for square 1:1 (1080 x 1080) or landscape 16:9 (1920 x 1080), with animated captions and, if you want, a title over the first 5 seconds. You can change the caption style, remove filler words, trim the clip, cut words or silences, and add music, a progress bar, zoom or speed. It can also build a montage from several moments of the video, with text on screen: see [Make a montage or recap](/help/ai-apps-montage). Clips stitched from several parts render part by part. Doesn't use credits. Not on **Free**: there, `publish_clip` posts the clip to TikTok instead. |
 | `render_clips` | Renders up to 4 clips at once, all with the same look. Doesn't use credits. Not on **Free**. |
 | `get_render` | Shows whether a render is done, and gives its download link. Anyone who has the link can open the video. |
 | `get_renders` | Does the same as `get_render` for up to 10 renders at once. |
@@ -158,7 +158,7 @@ When you reach a limit, the tool answers with "too many ... on this connection",
 
 - **Video length.** You can import a video up to the length your credits allow. `get_usage` gives the exact maximum. See also [Video length & types](/help/video-length-types).
 - **Clip length.** A render can be at most 30 minutes long.
-- **Format.** Renders are vertical 9:16 only. For other formats or layouts, open the clip in the quso.ai editor.
+- **Format.** Renders are vertical 9:16, square 1:1 or landscape 16:9. You get 9:16 unless you ask for another one. The clip panel in the chat shows and posts 9:16 only. YouTube posts 1:1 and 16:9 as regular videos, not Shorts, and Facebook posts them as posts, not Reels. For other formats or layouts, open the clip in the quso.ai editor.
 - **Upload links.** A file upload link works for 1 hour. A link to upload your own media for posting works for 15 minutes.
 - **Scheduling.** A scheduled post must be at least 15 minutes ahead and at most 1 year ahead.
 - **Moving a post.** You can't move a post that's due in the next 5 minutes.
@@ -193,7 +193,7 @@ When you reach a limit, the tool answers with "too many ... on this connection",
     The video is longer than your remaining credits allow. Ask for your remaining credits, or choose a shorter video. On Pay as you go, buy a credit pack in quso.ai first. See [How credits work](/help/how-credits-work).
   </Accordion>
   <Accordion title="It says the clip wasn't posted because of my template (template_not_supported)">
-    Clips posted from an AI app use the look of your workspace's default 9:16 template. Sometimes quso.ai can't use that look for a clip, for example because the clip's layout doesn't fit it. Then it stops before posting, so nothing goes out in a look you didn't choose. The message says why.
+    Clips posted from an AI app use the look of your workspace's default template for the video's format, 9:16 unless you ask for another. Sometimes quso.ai can't use that look for a clip, for example because the clip's layout doesn't fit it. Then it stops before posting, so nothing goes out in a look you didn't choose. The message says why.
 
     - **If the message asks for it:** export one clip with that template in quso.ai, without changing its look. Then ask your AI app to post the clip again.
     - **To post this clip now:** export it from the quso.ai editor and ask your AI app to post that render.
